@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Holiday Desktop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b, #334155);
+      min-height: 100vh;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .desktop {
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+    }
+
+    .topbar {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #22c55e, #06b6d4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text p {
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .clock-box {
+      text-align: right;
+    }
+
+    .clock {
+      font-size: 24px;
+      font-weight: bold;
+      color: #f8fafc;
+    }
+
+    .date {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .hero {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .hero h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #dbeafe;
+      max-width: 750px;
+      line-height: 1.6;
+    }
+
+    .holiday-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .holiday-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 22px;
+      padding: 22px;
+      transition: 0.35s ease;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .holiday-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 16px 35px rgba(0,0,0,0.28);
+    }
+
+    .holiday-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #38bdf8, #22c55e, #facc15);
+    }
+
+    .holiday-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .holiday-card h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .holiday-date {
+      font-size: 14px;
+      color: #93c5fd;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .holiday-desc {
+      font-size: 15px;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 14px;
+      padding-bottom: 10px;
+    }
+
+    .taskbar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 1000px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+    }
+
+    .task-left {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .task-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .task-icon:hover {
+      background: rgba(255,255,255,0.22);
+      transform: translateY(-3px);
+    }
+
+    .task-right {
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .brand {
+        flex-direction: column;
+      }
+
+      .clock-box {
+        text-align: center;
+      }
+
+      .hero h2 {
+        font-size: 25px;
+      }
+
+      .taskbar {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">CL</div>
+        <div class="brand-text">
+          <h1>Company Leave Calendar</h1>
+          <p>Official Holiday Desktop Dashboard</p>
+        </div>
+      </div>
+
+      <div class="clock-box">
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="currentDate">Loading date...</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h2>Annual Holidays & Festivals</h2>
+      <p>
+        Welcome to the company holiday desktop. Here you can see all major holidays,
+        festival leaves, and important celebrations with descriptions in a stylish desktop view.
+      </p>
+    </div>
+
+    <div class="holiday-grid">
+      <div class="holiday-card">
+        <div class="holiday-icon">🎉</div>
+        <h3>New Year</h3>
+        <div class="holiday-date">01 January</div>
+        <p class="holiday-desc">
+          New Year marks the beginning of a fresh year. It is celebrated with happiness,
+          goals, and new beginnings across the world.
+        </p>
+      </div>
+
+      <div class="holiday-card">
+        <div class="holiday-icon">🇮🇳</div>
+        <h3>Republic Day</h3>
+        <div class="holiday-date">26 January</div>
+        <p class="holiday-desc">
+          Republic Day celebrates the adoption of the Constitution of India. It is a day of
+          national pride and patriotism.
+        </p>
+      </div>
+
+      <div class="holiday-card">
+        <div class="holiday-icon">🎨</div>
+        <h3>Holi</h3>
+        <div class="holiday-date">Festival Holiday</div>
+        <p class="holiday-desc">
+          Holi is the festival of colors. It symbolizes joy, love, togetherness, and the victory
+          of good over evil.
+        </p>
+      </div>
+
+      <div class="holiday-card">
+        <div class="holiday-icon">🌙</div>
+        <h3>Eid</h3>
+        <div class="holiday-date">Festival Holiday</div>
+        <p class="holiday-desc">
+          Eid is a sacred festival celebrated with prayers, gratitude, family gatherings,
+          and sharing food with loved ones.
+        </p>
+      </div>
+
+      <div class="holiday-card">
+        <div class="holiday-icon">🪔</div>
+        <h3>Diwali</h3>
+        <div class="holiday-date">Festival Holiday</div>
+        <p class="holiday-desc">
+          Diwali is the festival of lights. It symbolizes positivity, prosperity,
+          and the victory of light over darkness.
+        </p>
+      </div>
+
+      <div class="holiday-card">
+        <div class="holiday-icon">🎄</div>
+        <h3>Christmas</h3>
+        <div class="holiday-date">25 December</div>
+        <p class="holiday-desc">
+          Christmas is celebrated with joy, decorations, gifts, and togetherness to honor
+          the spirit of love and peace.
+        </p>
+      </div>
+
+      <div class="holiday-card">
+        <div class="holiday-icon">🕊️</div>
+        <h3>Good Friday</h3>
+        <div class="holiday-date">Festival Holiday</div>
+        <p class="holiday-desc">
+          Good Friday is observed as a day of prayer and remembrance in the Christian community.
+        </p>
+      </div>
+
+      <div class="holiday-card">
+        <div class="holiday-icon">🏵️</div>
+        <h3>Independence Day</h3>
+        <div class="holiday-date">15 August</div>
+        <p class="holiday-desc">
+          Independence Day celebrates the freedom of India. It is observed with pride,
+          flag hoisting, and patriotic spirit.
+        </p>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 Company Holiday Desktop | Designed with HTML & CSS
+    </div>
+  </div>
+
+  <div class="taskbar">
+    <div class="task-left">
+      <div class="task-icon">🏠</div>
+      <div class="task-icon">📅</div>
+      <div class="task-icon">🎊</div>
+      <div class="task-icon">🏢</div>
+    </div>
+    <div class="task-right" id="taskTime">00:00</div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      const time = now.toLocaleTimeString();
+      const date = now.toLocaleDateString(undefined, {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      const taskTime = now.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+
+      document.getElementById("clock").textContent = time;
+      document.getElementById("currentDate").textContent = date;
+      document.getElementById("taskTime").textContent = taskTime;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
